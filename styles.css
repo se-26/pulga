@@ -1,0 +1,427 @@
+:root {
+  --negro:        #0A0A0A;
+  --negro2:       #111111;
+  --morado:       #7B2FBE;
+  --morado-claro: #A855F7;
+  --morado-neo:   #C084FC;
+  --lila:         #E9D5FF;
+  --blanco:       #F8F8F8;
+  --gris:         #2A2A2A;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'Lora', serif;
+  overflow-x: hidden;
+}
+
+/* PARTÍCULAS */
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-80px) rotate(540deg); opacity: 0; }
+}
+
+/* REPRODUCTOR */
+#music-player {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 800;
+  background: var(--gris);
+  border: 2px solid var(--morado);
+  border-radius: 16px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 0 20px rgba(123,47,190,0.5), 4px 4px 0 var(--morado);
+}
+
+.vinyl {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#1a1a1a 0deg 10deg, #333 10deg 20deg);
+  display: flex; align-items: center; justify-content: center;
+  animation: spin 4s linear infinite paused;
+  flex-shrink: 0;
+  border: 2px solid var(--morado);
+}
+.vinyl.playing { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.vinyl-center {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--morado-claro);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Abril Fatface', serif;
+  font-size: 0.65rem; color: #fff;
+}
+
+.music-info { flex: 1; }
+.music-song { font-size: 0.8rem; color: var(--blanco); white-space: nowrap; font-weight: 600; }
+.music-band { font-size: 0.65rem; color: var(--morado-neo); letter-spacing: 2px; }
+
+.play-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--morado-claro);
+  background: transparent;
+  color: var(--morado-claro);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+}
+.play-btn:hover { background: var(--morado); color: #fff; box-shadow: 0 0 12px var(--morado); }
+
+.equalizer { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.equalizer span {
+  display: block; width: 3px;
+  background: var(--morado-claro);
+  border-radius: 2px;
+  animation: eq 0.6s ease infinite alternate;
+}
+.equalizer span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+.equalizer span:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+.equalizer span:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+.equalizer span:nth-child(4) { height: 20px; animation-delay: 0.05s; }
+.equalizer span:nth-child(5) { height: 8px;  animation-delay: 0.15s; }
+@keyframes eq {
+  from { transform: scaleY(0.2); }
+  to   { transform: scaleY(1); }
+}
+.equalizer.eq-paused span { animation-play-state: paused; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  background: var(--negro);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 60px;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(123,47,190,0.25) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.hero-tape {
+  width: 100%;
+  overflow: hidden;
+  background: var(--morado);
+  padding: 10px 0;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.tape-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+.hero-tape--bottom .tape-track { animation-direction: reverse; animation-duration: 22s; }
+.tape-track span {
+  font-family: 'Abril Fatface', serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #fff;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 18px;
+  padding: 30px 20px 0;
+  text-align: center;
+}
+
+.sticker { position: absolute; font-size: 2.5rem; animation: wiggle 3s ease infinite; z-index: 3; }
+.sticker--guitarra { top: 120px; left: 5%; animation-delay: 0s; }
+.sticker--nota     { top: 100px; right: 7%; animation-delay: 0.5s; font-size: 2rem; }
+.sticker--corazon  { bottom: 180px; left: 6%; animation-delay: 1s; }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50%       { transform: rotate(8deg) scale(1.1); }
+}
+
+.hero-pre {
+  font-family: 'Satisfy', cursive;
+  color: var(--morado-neo); font-size: 1.4rem;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s;
+}
+.hero-name {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(4.5rem, 16vw, 11rem);
+  color: #fff; line-height: 0.9;
+  text-shadow: 4px 4px 0 var(--morado), 8px 8px 0 rgba(123,47,190,0.4), 0 0 60px rgba(168,85,247,0.5);
+  opacity: 0; animation: fadeUp 1s ease forwards 0.7s;
+}
+
+.hero-badge {
+  margin-top: 30px;
+  background: var(--morado); color: #fff;
+  font-family: 'Abril Fatface', serif; font-size: 1.2rem;
+  padding: 8px 26px; border-radius: 40px;
+  border: 2px solid var(--morado-claro);
+  transform: rotate(-2deg);
+  box-shadow: 0 0 20px rgba(123,47,190,0.6), 3px 3px 0 #000;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 1s;
+}
+
+.hero-polaroid {
+  background: #fff; padding: 10px 10px 44px;
+  transform: rotate(3deg);
+  box-shadow: 5px 5px 0 var(--morado), 0 10px 30px rgba(0,0,0,0.6);
+  max-width: 190px;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 1.3s;
+  cursor: pointer; transition: transform 0.3s;
+}
+.hero-polaroid:hover { transform: rotate(0deg) scale(1.06); }
+.hero-polaroid img { width: 100%; height: 155px; object-fit: cover; display: block; }
+.polaroid-caption {
+  text-align: center; padding-top: 10px;
+  font-family: 'Satisfy', cursive; font-size: 0.9rem; color: #222;
+}
+
+.hero-quote {
+  font-family: 'Lora', serif; font-style: italic;
+  color: var(--lila); font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  max-width: 400px; text-align: center;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 1.6s;
+}
+
+.hero-cta-btn {
+   margin-bottom: 30px;
+  margin-top: 6px; padding: 14px 36px;
+  background: transparent;
+  border: 2px solid var(--morado-claro);
+  color: var(--morado-claro);
+  font-family: 'Abril Fatface', serif;
+  font-size: 1rem; letter-spacing: 2px;
+  border-radius: 50px; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 1.9s;
+  z-index: 5;
+}
+.hero-cta-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--morado);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease; z-index: -1;
+}
+.hero-cta-btn:hover { color: #fff; box-shadow: 0 0 24px rgba(168,85,247,0.6); }
+.hero-cta-btn:hover::before { transform: scaleX(1); }
+
+/* SECCIONES */
+section { position: relative; z-index: 1; }
+.section-header { text-align: center; padding: 80px 20px 40px; }
+.section-stamp { font-size: 3rem; display: block; margin-bottom: 10px; }
+.section-title {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(2rem, 7vw, 4rem);
+  color: #fff; display: inline-block; position: relative;
+}
+.section-title::after {
+  content: ''; display: block; height: 4px;
+  background: linear-gradient(90deg, var(--morado), var(--morado-neo), transparent);
+  border-radius: 4px; margin-top: 8px;
+}
+
+/* MENSAJES */
+#messages { background: var(--negro2); padding-bottom: 80px; }
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px; max-width: 1100px;
+  margin: 0 auto; padding: 0 24px 40px;
+}
+.card {
+  background: var(--gris);
+  border: 1px solid rgba(168,85,247,0.3);
+  padding: 34px 28px 28px; border-radius: 6px;
+  position: relative;
+  box-shadow: 4px 4px 0 var(--morado), 0 0 20px rgba(123,47,190,0.15);
+  opacity: 0; transform: translateY(40px);
+  transition: all 0.5s ease; line-height: 1.75;
+}
+.card.revealed { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+.card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+  z-index: 10;
+  box-shadow: 6px 6px 0 var(--morado-claro), 0 0 30px rgba(168,85,247,0.3);
+  border-color: var(--morado-claro);
+}
+.card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--morado-claro), var(--morado));
+  border-radius: 6px 0 0 6px;
+}
+.card--1 { --r: -1.5deg; } .card--2 { --r: 1deg; }
+.card--3 { --r: -0.8deg; } .card--4 { --r: 1.5deg; }
+.card--5 { --r: -1deg; }  .card--6 { --r: 0.8deg; }
+.card-pin { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 1.6rem; }
+.card-text { font-size: 1rem; color: var(--lila); }
+.card-text b { color: var(--morado-neo); font-weight: 600; }
+
+/* GALERÍA */
+#gallery { background: #0D0D0D; padding-bottom: 80px; }
+.gallery-wall {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 30px;
+  max-width: 1100px; margin: 0 auto; padding: 0 24px 40px;
+}
+.photo-frame {
+  background: #1a1a1a; padding: 10px 10px 44px;
+  border: 1px solid rgba(168,85,247,0.4);
+  box-shadow: 5px 5px 0 var(--morado), 0 0 20px rgba(123,47,190,0.25);
+  max-width: 210px; cursor: pointer;
+  opacity: 0; transform: scale(0.9);
+  transition: all 0.5s ease;
+}
+.photo-frame.revealed { opacity: 1; transform: scale(1) rotate(var(--rot, 0deg)); }
+.photo-frame:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  z-index: 10;
+  box-shadow: 8px 8px 0 var(--morado-claro), 0 0 35px rgba(168,85,247,0.5);
+}
+.frame--tilt-left { --rot: -4deg; }
+.frame--straight  { --rot:  0deg; }
+.frame--tilt-right{ --rot:  4deg; }
+.photo-frame img { width: 100%; height: 175px; object-fit: cover; display: block; }
+.frame-label { text-align: center; padding-top: 12px; font-family: 'Satisfy', cursive; font-size: 0.95rem; color: var(--morado-neo); }
+
+/* LETRA */
+#lyrics {
+  background: linear-gradient(135deg, #1a0033 0%, #0a0a0a 50%, #1a0033 100%);
+  padding: 80px 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lyrics-card {
+  background: #111; border: 2px solid var(--morado);
+  border-radius: 8px; max-width: 600px; width: 100%;
+  padding: 48px 40px;
+  box-shadow: 8px 8px 0 var(--morado), 0 0 40px rgba(123,47,190,0.4);
+}
+.lyrics-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.lyrics-logo {
+  font-family: 'Abril Fatface', serif; font-size: 2rem; color: #fff;
+  background: var(--morado); width: 50px; height: 50px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: 0 0 15px rgba(168,85,247,0.5);
+}
+.lyrics-song-name { font-family: 'Abril Fatface', serif; font-size: 1.4rem; color: #fff; }
+.lyrics-artist { font-size: 0.85rem; color: var(--morado-neo); letter-spacing: 3px; }
+.lyrics-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--morado), var(--morado-neo), transparent);
+  margin-bottom: 28px;
+}
+.lyrics-text {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.9;
+  color: var(--lila);
+  border-left: 4px solid var(--morado-claro); padding-left: 20px;
+  opacity: 0; transform: translateX(-20px); transition: all 0.7s ease;
+}
+.lyrics-text em { color: var(--morado-neo); font-style: normal; font-weight: 600; }
+.lyrics-text.revealed { opacity: 1; transform: translateX(0); }
+.lyrics-dedication {
+  margin-top: 24px; text-align: right;
+  font-family: 'Satisfy', cursive; font-size: 1rem; color: var(--morado-neo);
+  opacity: 0; transition: all 0.7s ease 0.3s;
+}
+.lyrics-dedication.revealed { opacity: 1; }
+
+/* FINAL */
+#finale { background: var(--negro); padding: 100px 20px; text-align: center; position: relative; overflow: hidden; }
+#finale::before {
+  content: ''; position: absolute;
+  bottom: -100px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(123,47,190,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.finale-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.cake-emoji { font-size: 5rem; animation: floatCake 3s ease infinite; }
+@keyframes floatCake { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.finale-title {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(2.5rem, 8vw, 6rem); color: #fff;
+  text-shadow: 5px 5px 0 var(--morado), 0 0 50px rgba(168,85,247,0.5);
+  opacity: 0; transform: scale(0.8); transition: all 0.8s ease;
+}
+.finale-title.revealed { opacity: 1; transform: scale(1); }
+.finale-sub { font-style: italic; color: var(--lila); font-size: clamp(1rem, 3vw, 1.4rem); opacity: 0; transition: all 0.7s ease 0.2s; }
+.finale-sub.revealed { opacity: 1; }
+.finale-firma { font-family: 'Satisfy', cursive; font-size: 1.3rem; color: var(--morado-neo); opacity: 0; transition: all 0.7s ease 0.4s; }
+.finale-firma.revealed { opacity: 1; }
+.confetti-btn {
+  padding: 18px 44px; background: var(--morado); color: #fff;
+  border: none; border-radius: 50px;
+  font-family: 'Abril Fatface', serif; font-size: 1.1rem; cursor: pointer;
+  box-shadow: 5px 5px 0 #000, 0 0 25px rgba(168,85,247,0.5);
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.7s ease 0.6s, transform 0.7s ease 0.6s, box-shadow 0.25s, background 0.25s;
+}
+.confetti-btn.revealed { opacity: 1; transform: translateY(0); }
+.confetti-btn:hover { background: var(--morado-claro); box-shadow: 3px 3px 0 #000, 0 0 35px rgba(168,85,247,0.7); }
+.confetti-btn:active { transform: translateY(4px) !important; }
+.musical-notes {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around;
+  font-size: 3rem; color: rgba(168,85,247,0.08);
+  pointer-events: none; padding: 20px; font-family: serif;
+}
+
+/* CONFETTI */
+.confetti-piece {
+  position: fixed; top: -20px;
+  pointer-events: none; z-index: 9999;
+  animation: confettiFall linear forwards; border-radius: 3px;
+}
+@keyframes confettiFall { to { transform: translateY(110vh) rotate(900deg); opacity: 0; } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  #music-player { right: 10px; bottom: 10px; padding: 10px 14px; gap: 10px; }
+  .vinyl { width: 36px; height: 36px; }
+  .equalizer { display: none; }
+  .sticker { font-size: 1.8rem; }
+  .photo-frame { max-width: 160px; }
+  .photo-frame img { height: 140px; }
+  .lyrics-card { padding: 30px 22px; }
+}

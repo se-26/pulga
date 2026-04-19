@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños Lucía 🎂</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&family=Satisfy&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <!-- REPRODUCTOR -->
+  <div id="music-player">
+    <div class="vinyl" id="vinyl">
+      <div class="vinyl-center">M</div>
+    </div>
+    <div class="music-info">
+      <p class="music-song">Mil Tormentas</p>
+      <p class="music-band">— Morat —</p>
+    </div>
+    <button class="play-btn" id="playBtn" onclick="toggleMusic()">
+      <span id="playIcon">▶</span>
+    </button>
+    <div class="equalizer eq-paused" id="equalizer">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tape hero-tape--top">
+      <div class="tape-track">
+        <span>MORAT</span><span>·</span>
+        <span>MIL TORMENTAS</span><span>·</span>
+        <span>FELIZ CUMPLEAÑOS LUCÍA</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>MIL TORMENTAS</span><span>·</span>
+        <span>FELIZ CUMPLEAÑOS LUCÍA</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>MIL TORMENTAS</span><span>·</span>
+        <span>FELIZ CUMPLEAÑOS LUCÍA</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>MIL TORMENTAS</span><span>·</span>
+        <span>FELIZ CUMPLEAÑOS LUCÍA</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+      </div>
+    </div>
+
+    <div class="sticker sticker--guitarra">🎸</div>
+    <div class="sticker sticker--nota">🎵</div>
+    <div class="sticker sticker--corazon">💜</div>
+
+    <div class="hero-inner">
+      <p class="hero-pre">hoy es el día de</p>
+      <h1 class="hero-name">mi pulga</h1>
+      <div class="hero-badge">✨ 18 años ✨</div>
+
+      <div class="hero-polaroid" onclick="launchConfetti()">
+        <img src="././imagenes/13.jpeg" Nosotras"/>
+                <img src="././imagenes/1.jpeg" Nosotras"/>
+        <p class="polaroid-caption">tú y yo, siempre 💜</p>
+      </div>
+
+      <p class="hero-quote">"Hay personas que llegan y lo cambian todo"</p>
+
+      <button class="hero-cta-btn" onclick="document.getElementById('messages').scrollIntoView({behavior:'smooth'})">
+        🎁 Ver tu sorpresa
+      </button>
+    </div>
+
+    <div class="hero-tape hero-tape--bottom">
+      <div class="tape-track">
+        <span>✦ FELIZ CUMPLE</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>✦ FELIZ CUMPLE</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>✦ FELIZ CUMPLE</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+        <span>✦ FELIZ CUMPLE</span><span>·</span>
+        <span>18 AÑOS</span><span>·</span>
+        <span>MORAT</span><span>·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENSAJES -->
+  <section id="messages">
+    <div class="section-header">
+      <div class="section-stamp">💌</div>
+      <h2 class="section-title">Para ti, pulga</h2>
+    </div>
+    <div class="messages-grid">
+      <div class="card card--1">
+        <div class="card-pin">📌</div>
+        <p class="card-text">Hoy cumples <b>18 años</b> y no hay palabras para decirte lo orgullosa que me siento de verte brillar cada día más. Eres simplemente increíble, pulga.</p>
+      </div>
+      <div class="card card--2">
+        <div class="card-pin">💜</div>
+        <p class="card-text">Gracias por estar en las <b>buenas y en las malas</b>. Eso no tiene precio. Eres la amiga que todos sueñan tener y yo tuve la suerte de encontrarte.</p>
+      </div>
+      <div class="card card--3">
+        <div class="card-pin">🎵</div>
+        <p class="card-text">Tienes ese don especial de hacer que todo sea <b>más bonito</b> con solo estar presente. Gracias por existir en mi vida.</p>
+      </div>
+      <div class="card card--4">
+        <div class="card-pin">🎸</div>
+        <p class="card-text">Como canta Morat: hay cosas que no se dicen con palabras comunes. Por eso hoy te digo: eres <b>mi persona favorita</b> en este mundo.</p>
+      </div>
+      <div class="card card--5">
+        <div class="card-pin">🌟</div>
+        <p class="card-text">Que estos <b>18 años</b> sean el comienzo de todo lo que mereces: amor infinito, aventuras, risas eternas y todo lo que tu corazón desee.</p>
+      </div>
+      <div class="card card--6">
+        <div class="card-pin">✨</div>
+        <p class="card-text">Nunca olvides lo <b>linda, fuerte y especial</b> que eres. No hay tormenta que no puedas atravesar, ¡y yo siempre estaré aquí contigo!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="gallery">
+    <div class="section-header">
+      <div class="section-stamp">📷</div>
+      <h2 class="section-title">Nuestros momentos</h2>
+    </div>
+    <div class="gallery-wall">
+
+  <div class="photo-frame frame--tilt-left">
+    <img src="./imagenes/3.jpeg"/>
+    <p class="frame-label"></p>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/4.jpeg"/>
+    <p class="frame-label"></p>
+  </div>
+
+  <div class="photo-frame frame--tilt-right">
+    <img src="./imagenes/5.jpeg"/>
+    <p class="frame-label"></p>
+  </div>
+
+  <div class="photo-frame frame--tilt-left">
+    <img src="./imagenes/6.jpeg"/>
+    <p class="frame-label"></p>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/7.jpeg"/>
+    <p class="frame-label"></p>
+  </div>
+
+  <!-- TODAS las demás aquí dentro -->
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/8.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/9.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/10.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/11.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/12.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/2.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/14.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/15.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/16.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/17.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/18.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/19.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/20.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/21.jpeg"/>
+  </div>
+
+  <div class="photo-frame frame--straight">
+    <img src="./imagenes/22.jpeg"/>
+  </div>
+
+</div>
+  </section>
+
+  <!-- LETRA MORAT -->
+  <section id="lyrics">
+    <div class="lyrics-card">
+      <div class="lyrics-header">
+        <span class="lyrics-logo">M</span>
+        <div>
+          <p class="lyrics-song-name">Mil Tormentas</p>
+          <p class="lyrics-artist">Morat</p>
+        </div>
+        <span class="lyrics-logo">🎵</span>
+      </div>
+      <div class="lyrics-divider"></div>
+      <blockquote class="lyrics-text">
+        "Y aunque mil tormentas vengan,<br/>
+        aunque todo se ponga gris,<br/>
+        <em>contigo las aguanto todas</em><br/>
+        porque tú siempre estás aquí."
+      </blockquote>
+      <p class="lyrics-dedication">— para ti, perra—</p>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="finale">
+    <div class="finale-inner">
+      <div class="cake-emoji">🎂</div>
+      <h2 class="finale-title">¡Felices 18, pulga!</h2>
+      <p class="finale-sub">Que este año sea el más bonito de tu vida 🌟</p>
+      <p class="finale-firma">Con cariño: selena: la mejor amiga que puede tener perra💜</p>
+      <button class="confetti-btn" onclick="launchConfetti()">🎉 ¡ya esta vieja, pulga!</button>
+    </div>
+    <div class="musical-notes">
+      <span>♩</span><span>♪</span><span>♫</span><span>♬</span><span>♩</span><span>♪</span>
+    </div>
+  </section>
+
+  <audio id="bgMusic" loop>
+  <source src="./audio/mil tormentas.mp3" type="audio/mp3">
+</audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
